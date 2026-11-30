@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Ma To-Do App</h1></header>
+  <main class="container">
+    <input id="task" placeholder="Nouvelle tâche...">
+    <button onclick="addTask()">Ajouter</button>
+    <ul id="list"></ul>
+  </main>
+<script>
+function addTask(){
+  const v = document.getElementById('task').value;
+  if(!v) return;
+  const li = document.createElement('li'); li.textContent = v;
+  document.getElementById('list').appendChild(li);
+  document.getElementById('task').value = '';
+}
+</script>
+</body>
+</html>
