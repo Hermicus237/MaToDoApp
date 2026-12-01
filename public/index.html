@@ -14,13 +14,42 @@
     <ul id="list"></ul>
   </main>
 <script>
-function addTask(){
-  const v = document.getElementById('task').value;
-  if(!v) return;
-  const li = document.createElement('li'); li.textContent = v;
-  document.getElementById('list').appendChild(li);
-  document.getElementById('task').value = '';
+let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+
+function save() {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+  render();
 }
+
+function render() {
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  tasks.forEach((t, i) => {
+    const li = document.createElement('li');
+    li.textContent = t;
+    const btn = document.createElement('button');
+    btn.textContent = '❌';
+    btn.onclick = () => { tasks.splice(i, 1); save(); };
+    btn.style.marginLeft = '10px';
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+}
+
+function addTask(){
+  const input = document.getElementById('task');
+  const v = input.value.trim();
+  if(!v) return;
+  tasks.push(v);
+  input.value = '';
+  save();
+}
+
+document.getElementById('task').addEventListener('keydown', e => {
+  if(e.key === 'Enter') addTask();
+});
+
+render();
 </script>
 </body>
 </html>
